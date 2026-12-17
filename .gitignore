@@ -1,0 +1,8 @@
+node_modules/
+backend/.env
+backend/data/*.sqlite
+backend/data/*.sqlite-shm
+backend/data/*.sqlite-wal
+backend/test-report.json
+npm-debug.log*
+.DS_Store

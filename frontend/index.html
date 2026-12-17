@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f4">
+    <meta name="api-base-url" content="http://localhost:3000">
+    <title>Internship Board | Find your next opportunity</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Internship Board home">
+        <span class="brand-mark" aria-hidden="true">i</span>
+        <span>internship<span class="brand-light">board</span></span>
+      </a>
+      <a class="header-link" href="#opportunities">Explore roles <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR NEXT CHAPTER STARTS HERE</p>
+          <h1>Small steps.<br><span>Big beginnings.</span></h1>
+          <p class="hero-description">Find internships where you can learn, contribute, and do work that matters.</p>
+          <a class="hero-cta" href="#opportunities">Explore opportunities <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="art-card art-card-back"><span class="art-spark">✳</span><span>your potential<br>has no limits</span></div>
+          <div class="art-card art-card-front">
+            <div class="art-card-top"><span class="art-avatar">✦</span><span class="art-pill">YOUR NEXT MOVE</span></div>
+            <div class="art-title">Curiosity looks<br>good on you.</div>
+            <div class="art-lines"><i></i><i></i><i></i></div>
+            <div class="art-card-footer"><span>LEARN · BUILD · GROW</span><span>↗</span></div>
+          </div>
+          <span class="art-star star-one">✳</span><span class="art-star star-two">✦</span>
+          <span class="art-note">Good things<br>are growing <b>↗</b></span>
+        </div>
+        <div class="hero-footnote"><span>01 — OPPORTUNITY AWAITS</span><span>SCROLL TO DISCOVER ↓</span></div>
+      </section>
+
+      <section class="opportunities section-wrap" id="opportunities">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> THE STARTING LINE</p>
+            <h2>Find your <span>fit.</span></h2>
+          </div>
+          <p class="results-count" id="results-count" aria-live="polite"></p>
+        </div>
+
+        <form class="filters" id="filter-form" role="search">
+          <label class="search-field">
+            <span class="visually-hidden">Search internships</span>
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="search-input" type="search" placeholder="Role, company, or skill..." maxlength="100">
+          </label>
+          <label class="select-field">
+            <span class="visually-hidden">Filter by internship type</span>
+            <select id="type-filter"><option value="">All types</option></select>
+          </label>
+          <label class="select-field">
+            <span class="visually-hidden">Filter by location</span>
+            <select id="location-filter"><option value="">All locations</option></select>
+          </label>
+          <button class="filter-reset" id="reset-filters" type="reset">Reset <span aria-hidden="true">↺</span></button>
+        </form>
+
+        <div class="internship-grid" id="internship-list" aria-live="polite" aria-busy="true">
+          <div class="loading-state"><span class="loader" aria-hidden="true"></span><p>Finding opportunities for you...</p></div>
+        </div>
+        <div class="pagination" id="pagination" hidden>
+          <button class="page-button" id="previous-page" type="button">← Previous</button>
+          <span id="page-indicator"></span>
+          <button class="page-button" id="next-page" type="button">Next →</button>
+        </div>
+      </section>
+      <section class="closing-banner">
+        <span class="closing-star" aria-hidden="true">✳</span>
+        <div><p>THE FUTURE IS A WORK IN PROGRESS</p><h2>Start building <i>yours.</i></h2></div>
+        <a href="#opportunities" aria-label="Back to opportunities">↑</a>
+      </section>
+    </main>
+    <footer><a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">i</span><span>internship<span class="brand-light">board</span></span></a><span>Make room for what’s next.</span></footer>
+
+    <dialog class="application-dialog" id="application-dialog" aria-labelledby="form-title">
+      <div class="dialog-heading">
+        <div><p class="eyebrow"><span class="eyebrow-dot"></span> TAKE THE FIRST STEP</p><h2 id="form-title">Make it <span>yours.</span></h2></div>
+        <button class="dialog-close" id="close-dialog" type="button" aria-label="Close application form">×</button>
+      </div>
+      <p class="dialog-role" id="selected-role"></p>
+      <form id="application-form" novalidate>
+        <div class="form-grid">
+          <label>Full name<input name="fullName" autocomplete="name" maxlength="100" required></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+          <label>Phone number<input name="phone" type="tel" autocomplete="tel" maxlength="25" required></label>
+          <label>College name<input name="collegeName" autocomplete="organization" maxlength="150" required></label>
+          <label>Department<input name="department" maxlength="100" required></label>
+          <label>Graduation year<input name="graduationYear" type="number" required></label>
+          <label class="full-width">Cover letter<textarea name="coverLetter" rows="4" maxlength="2000" required></textarea><small>Up to 2,000 characters</small></label>
+        </div>
+        <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+        <button class="submit-button" id="submit-application" type="submit">Send application <span aria-hidden="true">↗</span></button>
+        <p class="privacy-note">Your details are used only to process this application.</p>
+      </form>
+    </dialog>
+  </body>
+</html>
